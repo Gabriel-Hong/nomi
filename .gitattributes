@@ -6,6 +6,7 @@
 
 # Binary assets — never touch line endings
 *.png binary
+*.gif binary
 *.exe binary
 *.ico binary
 *.icns binary

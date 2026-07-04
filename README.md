@@ -10,6 +10,10 @@
 
 </div>
 
+<p align="center">
+  <img src="assets/demo.gif" width="480" alt="nomi in action — a little raccoon roams the desktop and eats the clipboard">
+</p>
+
 ---
 
 Remember those little LCD pets that hung off your keychain in the 90s? The ones you fed,
