@@ -1,0 +1,43 @@
+/* 커스텀 우클릭 메뉴 — 어두운 라운드 카드 + 라인 아이콘(독자 디자인). */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  background: transparent; overflow: hidden;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none; -webkit-user-select: none;
+}
+
+.menu {
+  width: 100%;
+  display: flex; flex-direction: column;
+  padding: 6px;
+  background: #2b2b30;
+  border: 1px solid #3d3d44;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+}
+
+.item {
+  display: flex; align-items: center; gap: 11px;
+  height: 34px; padding: 0 11px;
+  border-radius: 7px;
+  color: #e6e6ea; font-size: 13px; line-height: 1;
+  cursor: default; white-space: nowrap;
+}
+.item .ico {
+  flex: 0 0 auto; width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  color: #b8bcc6;
+}
+.item .ico svg { width: 18px; height: 18px; display: block; }
+.item .ico.right { width: 15px; height: 15px; color: #8a8f99; }
+.item .ico.right svg { width: 15px; height: 15px; }
+.item .label {
+  flex: 1; overflow: hidden; text-overflow: ellipsis; max-width: 200px;
+}
+.item:hover { background: #3a3a41; }
+.item:hover .ico { color: #eef0f4; }
+.item.danger:hover { background: #4a2730; }
+.item.danger:hover .label, .item.danger:hover .ico { color: #ff9a9a; }
+
+.sep { height: 1px; margin: 5px 8px; background: #3d3d44; }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <link rel="stylesheet" href="device.css" />
+</head>
+<body>
+  <div class="device">
+    <div class="grain"></div>
+    <div class="cracks"></div>
+
+    <div class="top">
+      <!-- 왼쪽: 금속 프레임 + LCD -->
+      <div class="screen">
+        <div class="bezel">
+          <i class="screw tl"></i><i class="screw tr"></i>
+          <i class="screw bl"></i><i class="screw br"></i>
+          <div class="lcd-wrap"><canvas id="lcd"></canvas></div>
+        </div>
+      </div>
+
+      <!-- 화면과 버튼 사이 락 탭 -->
+      <div class="lock"></div>
+
+      <!-- 오른쪽: 원형 버튼 3개 + 리셋 -->
+      <div class="buttons">
+        <button id="btnA" class="btn" title="다음 (▲)"></button>
+        <button id="btnB" class="btn" title="결정 (Enter)"></button>
+        <button id="btnC" class="btn" title="닫기 (Esc)"></button>
+        <i class="reset"></i>
+      </div>
+    </div>
+
+    <!-- 하단 키체인 고리 힌트 -->
+    <div class="keyring"></div>
+  </div>
+  <script src="device.js"></script>
+</body>
+</html>

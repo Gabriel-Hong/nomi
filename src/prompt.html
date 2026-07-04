@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <link rel="stylesheet" href="prompt.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="label" id="label">이름 바꾸기</div>
+    <input id="name" type="text" maxlength="20" autocomplete="off" spellcheck="false" />
+    <div class="buttons">
+      <button id="cancel" class="btn">취소</button>
+      <button id="ok" class="btn primary">확인</button>
+    </div>
+  </div>
+  <script src="prompt.js"></script>
+</body>
+</html>

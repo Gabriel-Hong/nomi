@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="card">
+    <header>
+      <span class="titlewrap">
+        <svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5h6V7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/></svg>
+        <span class="title" id="title">무엇을 먹었을까?</span>
+      </span>
+      <button class="x" id="close" title="닫기 (Esc)">✕</button>
+    </header>
+    <div class="list" id="list"></div>
+    <div class="toast" id="toast">복사됨</div>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

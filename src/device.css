@@ -1,0 +1,128 @@
+/* 레트로 핸드헬드(가상펫 토이) 스타일 런처 — 세로형, 거친 플라스틱/돌 질감. 외부 자산 없음. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  background: transparent; overflow: hidden;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none; -webkit-user-select: none;
+}
+
+/* ── 본체: 세로형, 덜 둥근 모서리, 붉은 플라스틱 ── */
+.device {
+  position: absolute; inset: 6px;
+  border-radius: 11px;
+  background: linear-gradient(160deg, #b8442f 0%, #99331f 46%, #7a2414 100%);
+  border: 1px solid #4d160c;
+  box-shadow:
+    inset 0 2px 3px rgba(255,190,160,0.30),
+    inset 0 -8px 14px rgba(0,0,0,0.42),
+    inset 7px 0 12px rgba(0,0,0,0.22),
+    inset -7px 0 12px rgba(0,0,0,0.22),
+    0 10px 22px rgba(0,0,0,0.5);
+  padding: 15px 14px 12px;
+  overflow: hidden;
+  -webkit-app-region: drag;
+}
+/* 거친 표면 그레인(SVG 난류 노이즈) */
+.grain {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.14; mix-blend-mode: overlay;
+}
+/* 돌 벽돌(석조) 질감 — 러닝본드 블록 + 모르타르 음영 + 상단/좌측 베벨 하이라이트 (자체 SVG) */
+.cracks {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.85;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='66' height='42'><g fill='rgba(30,4,0,0.10)' stroke='rgba(0,0,0,0.42)' stroke-width='1.5'><rect x='1' y='1' width='31' height='18'/><rect x='34' y='1' width='31' height='18'/><rect x='18' y='22' width='31' height='18'/><rect x='-15' y='22' width='31' height='18'/><rect x='51' y='22' width='31' height='18'/></g><g fill='none' stroke='rgba(255,205,175,0.16)' stroke-width='1'><path d='M2 18.5V2H32'/><path d='M35 18.5V2H65'/><path d='M19 39.5V23H49'/></g></svg>");
+  background-size: 66px 42px;
+}
+
+/* ── 상단: 화면 | 락 | 버튼 ── */
+.top { position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 7px; }
+
+/* 금속 프레임(건메탈, 덜 둥근 모서리) — LCD 15% 확대 */
+.screen { flex: 0 0 auto; width: 61%; }
+.bezel {
+  position: relative;
+  width: 100%; aspect-ratio: 1 / 0.94;
+  border-radius: 5px;
+  padding: 12px;
+  background: linear-gradient(150deg, #9a938a 0%, #6d665f 42%, #48433d 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.45),
+    inset 0 -3px 6px rgba(0,0,0,0.5),
+    0 2px 4px rgba(0,0,0,0.5);
+  border: 1px solid #2c2823;
+}
+.screw {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #cfc7bd, #6b645d 70%, #423d38);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35);
+}
+.screw.tl { top: 4px; left: 4px; } .screw.tr { top: 4px; right: 4px; }
+.screw.bl { bottom: 4px; left: 4px; } .screw.br { bottom: 4px; right: 4px; }
+
+/* LCD (프레임 대비 작게 → 두꺼운 베젤 느낌) */
+.lcd-wrap {
+  width: 100%; height: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #cfe6df 0%, #b7dccf 55%, #a4c8bb 100%);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(0,0,0,0.28);
+}
+#lcd { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+/* 락 탭 — 화면 높이 중앙 */
+.lock {
+  flex: 0 0 auto; width: 15px; height: 26px; align-self: center;
+  border-radius: 3px;
+  background: linear-gradient(150deg, #8a817a 0%, #5d554e 60%, #403933 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 1px 3px rgba(0,0,0,0.5);
+  border: 1px solid #2b2621;
+  position: relative;
+}
+.lock::before {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: 4px; height: 9px; border-radius: 2px; background: #241f1b;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.7);
+}
+
+/* 버튼 열 — 오른쪽에 붙이고, 화면 높이에 맞춰 3개를 균등 분산 */
+.buttons {
+  flex: 0 0 auto; margin-left: auto; margin-right: 5px;
+  align-self: stretch;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 23px;
+  -webkit-app-region: no-drag;
+}
+.btn {
+  width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
+  background: radial-gradient(circle at 38% 30%, #4a2a24 0%, #2c1712 48%, #160b09 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,0.16),
+    inset 0 -2px 4px rgba(0,0,0,0.7),
+    0 2px 4px rgba(0,0,0,0.55);
+  transition: transform 0.05s ease, filter 0.05s ease;
+}
+.btn:hover { filter: brightness(1.4); }
+.btn:active { transform: translateY(2px); box-shadow: inset 0 2px 5px rgba(0,0,0,0.8); }
+/* 초기화 버튼 — 버튼 열 왼쪽, 2~3번 버튼 사이 약간 아래 높이 */
+.reset {
+  position: absolute; right: 44px; top: 70%; transform: translateY(-50%);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3a201b, #120a08);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.5);
+}
+
+/* 하단 키체인 고리 힌트 */
+.keyring {
+  position: absolute; z-index: 2; left: 50%; bottom: 4px; transform: translateX(-50%);
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 3px solid #7a2414;
+  background: radial-gradient(circle at 40% 35%, #9a3423, #6e1f11);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,190,160,0.25);
+}
+.keyring::after {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,0.35);
+}

@@ -1,0 +1,60 @@
+{
+  "name": "nomi",
+  "version": "0.1.0",
+  "description": "A desktop pet that eats your clipboard — 클립보드를 먹는 데스크탑 펫 (Electron)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "gen-icons": "node scripts/gen-icons.js",
+    "dist": "npm run gen-icons && electron-builder --win"
+  },
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "clipboard",
+    "clipboard-manager",
+    "clipboard-history",
+    "tray",
+    "windows",
+    "macos"
+  ],
+  "author": "Gabriel Hong <gabrielhong91@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/Gabriel-Hong/nomi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gabriel-Hong/nomi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Gabriel-Hong/nomi/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "build": {
+    "appId": "com.nomi.app",
+    "productName": "nomi",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "nomi-portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "jimp": "^1.6.1",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
