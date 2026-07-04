@@ -41,8 +41,11 @@ Pick the path that fits you:
 ### 🟢 A. "I just want to play with it" (no coding)
 
 1. Go to the [**Releases**](https://github.com/Gabriel-Hong/nomi/releases) page.
-2. Download `nomi-portable.exe`.
+2. Download `nomi-portable-<version>.exe` (e.g. `nomi-portable-0.1.0.exe`).
 3. **Double-click it.** That's it — nothing to install. 🎉
+
+> 🛡️ Windows may pop a blue **"Windows protected your PC"** screen — that's only because the
+> app isn't code-signed (it's a free hobby project, not malware). Click **More info → Run anyway**.
 
 ### 🟡 B. "I have Node.js and want to run the source"
 
@@ -72,8 +75,9 @@ npm run dist         # build the portable .exe → dist/
 
 - **Left-drag** to move it around. Flick fast to **throw** it.
 - **Right-click** the pet (or its tray icon) for the menu — history, rename, language, quit.
-- Copied stuff is saved under `%APPDATA%/nomi` (Windows) or
-  `~/Library/Application Support/nomi` (macOS).
+- **🔒 Your clipboard stays yours.** Everything nomi remembers is stored **only on your
+  computer** — nothing is ever uploaded anywhere. (Files live under `%APPDATA%/nomi` on
+  Windows, `~/Library/Application Support/nomi` on macOS.)
 
 ---
 

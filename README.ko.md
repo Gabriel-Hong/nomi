@@ -41,8 +41,11 @@
 ### 🟢 A. "그냥 써보고 싶어요" (개발 몰라요)
 
 1. [**Releases**](https://github.com/Gabriel-Hong/nomi/releases) 페이지로 갑니다.
-2. `nomi-portable.exe` 를 내려받습니다.
+2. `nomi-portable-<버전>.exe` (예: `nomi-portable-0.1.0.exe`) 를 내려받습니다.
 3. **더블클릭.** 끝이에요 — 설치할 것도 없어요. 🎉
+
+> 🛡️ Windows가 파란 **"Windows의 PC 보호"** 화면을 띄울 수 있어요 — 앱에 코드 서명이 없어서
+> 그런 거예요(악성코드가 아니라 무료 취미 프로젝트라서요). **추가 정보 → 실행**을 누르면 됩니다.
 
 ### 🟡 B. "Node.js 있고 소스로 돌려볼래요"
 
@@ -72,7 +75,8 @@ npm run dist         # portable .exe 빌드 → dist/
 
 - **좌클릭 드래그**로 이동. 빠르게 휙 하면 **던지기**.
 - 펫(또는 트레이 아이콘)을 **우클릭**하면 메뉴 — 히스토리, 이름 변경, 언어, 종료.
-- 복사 기록 저장 위치: Windows `%APPDATA%/nomi`, macOS `~/Library/Application Support/nomi`.
+- **🔒 복사한 내용은 내 것 그대로.** nomi가 기억하는 모든 건 **내 컴퓨터에만 저장**되고, 어디에도
+  업로드되지 않아요. (저장 위치: Windows `%APPDATA%/nomi`, macOS `~/Library/Application Support/nomi`.)
 
 ---
 
